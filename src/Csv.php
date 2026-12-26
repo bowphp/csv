@@ -25,7 +25,8 @@ trait Csv
     /**
      * Export Csv
      *
-     * @return array
+     * @param ?string $filename When given, the CSV is sent as a download
+     * @return string|int The CSV string, or the number of bytes sent on download
      */
     public function toCsv(?string $filename = null): string|int
     {
@@ -33,14 +34,13 @@ trait Csv
     }
 
     /**
-     * Import data from csv
+     * Import data from csv, using the headers set with setCsvHeaders()
      *
      * @param string $filename
-     * @param array $headers
-     * @return mixed
+     * @return void
      */
-    public function importCsv(string $filename)
+    public function importCsv(string $filename): void
     {
-       return (new CsvService())->import($this, $filename, $this->csv_headers);
+        (new CsvService())->import($this, $filename, $this->csv_headers);
     }
 }

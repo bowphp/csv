@@ -1,6 +1,6 @@
 # Bowphp CSV
 
-A tiny helper to export and import Eloquent-like models to/from CSV using [league/csv](https://csv.thephpleague.com/).
+A tiny helper to export and import Bow Barry models to/from CSV using [league/csv](https://csv.thephpleague.com/).
 
 ## Installation
 
@@ -35,14 +35,20 @@ $csv = $user->toCsv(); // returns the CSV as a string
 
 ```php
 $user = new User();
-$user->importCsv('/path/to/file.csv', ['id', 'name', 'email']);
+$user->importCsv('/path/to/file.csv'); // imports every column of the CSV
+
+// or only some columns
+$user->setCsvHeaders(['name', 'email']);
+$user->importCsv('/path/to/file.csv');
 ```
+
+Each CSV record is inserted as a new row. The first line of the file must be the header row.
 
 Helper functions are also available:
 
 ```php
 app_export_model_to_csv(new User(), null, ['id', 'name']);
-app_import_csv_to_model(new User(), '/path/to/file.csv', ['id', 'name', 'email']);
+app_import_csv_to_model(new User(), '/path/to/file.csv', ['name', 'email']);
 ```
 
 ## Contributing

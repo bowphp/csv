@@ -23,10 +23,11 @@ if (!function_exists('app_export_model_to_csv')) {
      * CSV Formatter
      *
      * @param Model $model
+     * @param ?string $filename When given, the CSV is sent as a download
      * @param array $headers
-     * @return array
+     * @return string|int
      */
-    function app_export_model_to_csv($model, ?string $filename,array $headers = ['*']): string|int
+    function app_export_model_to_csv(Model $model, ?string $filename = null, array $headers = ['*']): string|int
     {
         return (new CsvService())->export($model, $filename, $headers);
     }
